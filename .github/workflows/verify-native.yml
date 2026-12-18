@@ -1,0 +1,20 @@
+name: Verify response collection
+on:
+  push:
+    branches: [verify/354-before]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: cachix/install-nix-action@c134e4c9e34bac6cab09cf239815f9339aaaf84e
+      - uses: cachix/cachix-action@v16
+        with:
+          name: nxpg
+          skipPush: true
+      - run: nix develop --command xpg test
+        env:
+          PYTEST_ARGS: -k 'test_collect_missing_request_sync or test_collect_slow_then_removed_response_sync'
