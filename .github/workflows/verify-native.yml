@@ -16,3 +16,6 @@ jobs:
           name: nxpg
           skipPush: true
       - run: nix develop --command xpg test
+      - run: nix develop --command net-style-check
+      - run: nix develop --command ./scripts/dump_extension.sh
+      - run: git diff --exit-code -- pg_net.sql
